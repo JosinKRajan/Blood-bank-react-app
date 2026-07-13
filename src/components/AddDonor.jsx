@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import NavBar from './NavBar';
 
 const AddDonor = () => {
 
@@ -16,15 +17,14 @@ const AddDonor = () => {
     });
 
 
-
     const inputHandler = (event) => {
         setFormData({ ...formData, [event.target.name]: event.target.value })
     }
 
     const readValue = () => {
-        console.log(input)
+        console.log(formData)
 
-        axios.post("https://host-demo-app.onrender.com/api/add-course", formData).then(
+        axios.post("https://host-demo-app.onrender.com/api/add-donor", formData).then(
 
             (response) => (
                 console.log(response.data)
@@ -32,7 +32,7 @@ const AddDonor = () => {
 
         ).catch(
             (error) => (
-                console.error("Error Adding Course", error)
+                console.error("Error Adding Course", error.response?.data)
             )
         )
 
@@ -41,6 +41,7 @@ const AddDonor = () => {
     return (
         <div>
 
+            <NavBar/>
             <div className="container mt-5">
                 <h2>Add Donor</h2>
                 <div className="row">
@@ -81,6 +82,7 @@ const AddDonor = () => {
                                     onChange={inputHandler}
                                     required
                                 >
+                                    <option value="">--Select Gender--</option>
                                     <option value="Male">Male</option>
                                     <option value="Female">Female</option>
                                     <option value="Other">Other</option>
@@ -96,6 +98,7 @@ const AddDonor = () => {
                                     onChange={inputHandler}
                                     required
                                 >
+                                    <option value="">--Select Blood Group--</option>
                                     <option value="A+">A+</option>
                                     <option value="A-">A-</option>
                                     <option value="B+">B+</option>
@@ -112,7 +115,7 @@ const AddDonor = () => {
                                 <label className='form-label'>Phone: </label>
                                 <input
                                     className='form-control'
-                                    type="number"
+                                    type="tel"
                                     name="phone"
                                     value={formData.phone}
                                     onChange={inputHandler}
